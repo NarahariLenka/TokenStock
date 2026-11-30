@@ -147,7 +147,7 @@ TokenStock is local-only. It sends no telemetry and makes no network requests (t
 - **Guidance is advisory.** Stock and Smart guidance changes how the model is *asked* to behave. The model may not follow it, and its effect on tokens is not measured causally. Per-mode statistics are observational only.
 - **Savings are estimates** (≈4 characters per token). They count only interventions TokenStock actually made, and are net of retries and of TokenStock's own injected text.
 - **The read guard can misjudge context.** If Claude Code clears old tool results on its own (micro-compaction) or you `/rewind`, a block can be wrong. The model then repeats the Read, which is always allowed, so the cost is one extra round trip. Files over 2 MB are compared by size and mtime only.
-- **Overhead is real.** Each hook spawns Node (about 75–105 ms per hook on Windows, most of it Node start-up; usually less on macOS and Linux), and guidance text adds about 100–200 tokens per session. Both are measured and shown on the dashboard.
+- **Overhead is real.** Each hook spawns Node (about 75–105 ms per hook on Windows, most of it Node start-up; usually less on macOS and Linux), and Stock/Smart guidance adds about 60 tokens per session (re-sent with each request, mostly as cheap cache reads). Both are measured and shown on the dashboard.
 - **Commands are namespaced** (`/tokenstock:stock`). Short aliases are opt-in personal skills.
 - **Model and effort cannot be switched by a plugin.** Smart mode can only *recommend* them.
 

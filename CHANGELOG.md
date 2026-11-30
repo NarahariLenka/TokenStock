@@ -4,6 +4,9 @@ All notable changes are documented here. This project follows [Semantic Versioni
 
 ## [Unreleased]
 
+### Changed
+- Stock and Smart guidance is now about 60% shorter (≈55–70 tokens instead of ≈150). It is re-sent with every request, and the live A/B benchmark showed the longer wording cost more than it saved on small tasks.
+
 ## [1.0.0] — 2026-11-30
 
 ### Added

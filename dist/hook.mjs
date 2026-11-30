@@ -482,22 +482,11 @@ function estimateReadTokens(file, size, offset, limit) {
 
 // src/optimizer/policies.ts
 function stockGuidance(config) {
-  const lines = [
-    "TokenStock conservation mode is ON (enabled by the user). Save tokens without lowering quality:",
-    "- Prefer Grep/Glob and targeted Read (offset/limit) over reading whole files; do not re-read unchanged files already in context.",
-    "- Keep tool output small: filter long command output (quiet flags, head/tail, grep) when the full output is not needed.",
-    "- Batch independent tool calls; avoid repeating searches or commands whose results you already have.",
-    config.verbosity === "concise" ? "- Be concise: lead with the answer, skip restating the request and long recaps; keep code complete." : "- Keep responses focused; avoid unnecessary recaps.",
-    "- Never skip needed tests, security checks or warnings, and never truncate information the user needs, to save tokens."
-  ];
-  return lines.join("\n");
+  const style = config.verbosity === "concise" ? "answer concisely (keep code complete)" : "keep answers focused";
+  return `TokenStock conservation mode is ON (user-enabled): use Grep/Glob and targeted Read ranges; don't re-read unchanged files; filter long command output; batch tool calls; ${style}. Never skip needed tests, security checks or warnings to save tokens.`;
 }
 function autoGuidance() {
-  return [
-    "TokenStock adaptive mode is ON (enabled by the user). Scale effort to the task: brief, direct handling for simple requests;",
-    "full context and reasoning for complex ones. Prefer targeted searches over whole-file reads and avoid re-reading unchanged files.",
-    "Never trade correctness, security, or required tests for token savings."
-  ].join(" ");
+  return "TokenStock adaptive mode is ON (user-enabled): be brief on simple requests, thorough on complex ones; prefer targeted searches; don't re-read unchanged files. Never trade correctness, security or tests for savings.";
 }
 function guidanceFor(mode, config) {
   if (mode === "stock") return stockGuidance(config);
