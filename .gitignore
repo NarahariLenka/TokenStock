@@ -1,0 +1,21 @@
+node_modules/
+coverage/
+*.log
+.DS_Store
+Thumbs.db
+# Never commit local ledgers, transcripts, env files or credentials
+.tokenstock/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.jsonl
+!tests/fixtures/*.jsonl
+.env
+.env.*
+*.pem
+*.key
+credentials*.json
+.claude/settings.local.json
+benchmarks/results/live-*.json
+tmp/

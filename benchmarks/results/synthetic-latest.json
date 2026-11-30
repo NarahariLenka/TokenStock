@@ -1,0 +1,77 @@
+{
+  "generatedAt": "2026-11-30T09:55:00.129Z",
+  "node": "v24.21.0",
+  "platform": "win32 10.0.26300",
+  "cpu": "12th Gen Intel(R) Core(TM) i5-12450H",
+  "kind": "SYNTHETIC",
+  "benchmarks": {
+    "nodeStartupMs": {
+      "n": 20,
+      "median": 51.3,
+      "p95": 61,
+      "min": 47,
+      "max": 61
+    },
+    "hookLatencyMs": {
+      "PreToolUse": {
+        "n": 20,
+        "median": 77,
+        "p95": 85.9,
+        "min": 72.5,
+        "max": 85.9
+      },
+      "PostToolUse": {
+        "n": 20,
+        "median": 79.9,
+        "p95": 93.3,
+        "min": 74.5,
+        "max": 93.3
+      },
+      "UserPromptSubmit": {
+        "n": 20,
+        "median": 80.9,
+        "p95": 105.4,
+        "min": 75.2,
+        "max": 105.4
+      },
+      "Stop": {
+        "n": 20,
+        "median": 76.1,
+        "p95": 82.1,
+        "min": 70.2,
+        "max": 82.1
+      }
+    },
+    "ingestion": {
+      "messages": 5000,
+      "lines": 15000,
+      "bytes": 11246670,
+      "recordedMessages": 5000,
+      "firstIngestMs": 230.5,
+      "incrementalNoopMs": 81.2
+    },
+    "duplicateReadWorkflow": {
+      "description": "Scripted agent tool sequence: 29 Read calls over 6 files, 2 edits, 1 compaction, models files being re-read after already being viewed. SYNTHETIC, not measured from a real Claude session.",
+      "unstock": {
+        "mode": "unstock",
+        "readsRequested": 29,
+        "readsExecuted": 29,
+        "blocked": 0,
+        "estTokensKeptOut": 0,
+        "overheadTokens": 0,
+        "netEstimated": 0,
+        "totalHookTimeMs": 4673
+      },
+      "stock": {
+        "mode": "stock",
+        "readsRequested": 29,
+        "readsExecuted": 18,
+        "blocked": 11,
+        "estTokensKeptOut": 17290,
+        "overheadTokens": 793,
+        "netEstimated": 7019,
+        "totalHookTimeMs": 3981
+      }
+    }
+  }
+}

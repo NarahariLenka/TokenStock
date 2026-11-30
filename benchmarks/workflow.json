@@ -1,0 +1,18 @@
+{
+  "description": "Scripted agent tool sequence: 29 Read calls over 6 files, 2 edits, 1 compaction, models files being re-read after already being viewed. SYNTHETIC, not measured from a real Claude session.",
+  "files": { "api.ts": 180, "db.ts": 240, "auth.ts": 120, "utils.ts": 90, "types.ts": 60, "README.md": 150 },
+  "steps": [
+    { "op": "read", "file": "api.ts" }, { "op": "read", "file": "db.ts" }, { "op": "read", "file": "types.ts" },
+    { "op": "read", "file": "api.ts" }, { "op": "read", "file": "auth.ts" }, { "op": "read", "file": "db.ts" },
+    { "op": "read", "file": "utils.ts" }, { "op": "read", "file": "api.ts" }, { "op": "edit", "file": "api.ts" },
+    { "op": "read", "file": "api.ts" }, { "op": "read", "file": "types.ts" }, { "op": "read", "file": "README.md" },
+    { "op": "read", "file": "auth.ts" }, { "op": "read", "file": "db.ts" }, { "op": "read", "file": "utils.ts" },
+    { "op": "compact" },
+    { "op": "read", "file": "api.ts" }, { "op": "read", "file": "db.ts" }, { "op": "read", "file": "api.ts" },
+    { "op": "read", "file": "auth.ts" }, { "op": "edit", "file": "auth.ts" }, { "op": "read", "file": "auth.ts" },
+    { "op": "read", "file": "auth.ts" }, { "op": "read", "file": "types.ts" }, { "op": "read", "file": "types.ts" },
+    { "op": "read", "file": "README.md" }, { "op": "read", "file": "utils.ts" }, { "op": "read", "file": "db.ts" },
+    { "op": "read", "file": "README.md" }, { "op": "read", "file": "api.ts" }, { "op": "read", "file": "utils.ts" },
+    { "op": "read", "file": "db.ts" }
+  ]
+}

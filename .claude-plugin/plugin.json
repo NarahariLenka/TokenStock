@@ -1,0 +1,11 @@
+{
+  "name": "tokenstock",
+  "displayName": "TokenStock",
+  "version": "1.0.0",
+  "description": "Privacy-first token conservation and usage analytics for Claude Code: persistent local usage ledger, conservation modes, duplicate-read guard, budgets and a local dashboard. Independent project, not affiliated with Anthropic.",
+  "author": { "name": "Narahari Lenka", "url": "https://github.com/NarahariLenka" },
+  "homepage": "https://github.com/NarahariLenka/TokenStock",
+  "repository": "https://github.com/NarahariLenka/TokenStock",
+  "license": "MIT",
+  "keywords": ["tokens", "usage", "analytics", "conservation", "budget", "dashboard"]
+}

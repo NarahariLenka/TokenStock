@@ -1,0 +1,5 @@
+[
+  { "id": "fix-bug", "prompt": "The test in test.mjs fails because of a bug in src/math.js. Find and fix it, then run `node test.mjs`." },
+  { "id": "add-feature", "prompt": "Add a `median(values)` function to src/stats.js, export it, and add an assertion for it in test.mjs. Run `node test.mjs`." },
+  { "id": "explain", "prompt": "Briefly explain what src/stats.js does." }
+]

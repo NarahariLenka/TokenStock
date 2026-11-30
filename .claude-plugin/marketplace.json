@@ -1,0 +1,12 @@
+{
+  "name": "tokenstock",
+  "owner": { "name": "Narahari Lenka", "url": "https://github.com/NarahariLenka" },
+  "metadata": { "description": "Marketplace for the TokenStock Claude Code plugin" },
+  "plugins": [
+    {
+      "name": "tokenstock",
+      "source": "./",
+      "description": "Privacy-first token conservation and usage analytics for Claude Code."
+    }
+  ]
+}

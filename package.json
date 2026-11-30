@@ -1,0 +1,52 @@
+{
+  "name": "tokenstock",
+  "version": "1.0.0",
+  "description": "An intelligent, privacy-first token conservation and usage analytics engine for Claude Code. Save context, reduce waste, and build more.",
+  "type": "module",
+  "private": true,
+  "author": "Narahari Lenka (https://github.com/NarahariLenka)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.18"
+  },
+  "bin": {
+    "tokenstock": "dist/cli.mjs"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:dashboard": "vite build --config dashboard/vite.config.ts",
+    "build:all": "npm run build && npm run build:dashboard",
+    "dev:dashboard": "vite --config dashboard/vite.config.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p dashboard/tsconfig.json",
+    "test": "vitest run",
+    "bench": "node benchmarks/run.mjs",
+    "demo": "node scripts/demo-data.mjs",
+    "verify": "npm run typecheck && npm run build:all && npm test && node scripts/check-dist.mjs"
+  },
+  "keywords": [
+    "claude-code",
+    "plugin",
+    "tokens",
+    "analytics",
+    "usage",
+    "conservation"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NarahariLenka/TokenStock.git"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "esbuild": "^0.28.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  }
+}
