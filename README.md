@@ -8,6 +8,15 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/NarahariLenka/TokenStock/actions/workflows/ci.yml"><img src="https://github.com/NarahariLenka/TokenStock/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
+  <a href="https://github.com/NarahariLenka/TokenStock/releases/latest"><img src="https://img.shields.io/github/v/release/NarahariLenka/TokenStock" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/NarahariLenka/TokenStock" alt="License: MIT"></a>
+  <img src="https://img.shields.io/badge/node-%3E%3D18.18-339933" alt="Node.js 18.18 or newer">
+</p>
+
+<p align="center"><b>Quick install:</b> <code>claude plugin marketplace add NarahariLenka/TokenStock</code> then <code>claude plugin install tokenstock@tokenstock</code></p>
+
+<p align="center">
   <a href="LICENSE">MIT License</a> · <a href="docs/INSTALL.md">Install</a> · <a href="docs/COMMANDS.md">Commands</a> · <a href="docs/ARCHITECTURE.md">Architecture</a> · <a href="docs/METHODOLOGY.md">Methodology</a> · <a href="PRIVACY.md">Privacy</a> · <a href="SECURITY.md">Security</a>
 </p>
 
