@@ -1,6 +1,6 @@
 # Contributing to TokenStock
 
-Thanks for helping. Four principles guide every change:
+Thanks for helping. By taking part you agree to the [Code of Conduct](CODE_OF_CONDUCT.md). Four principles guide every change:
 
 1. **Honesty over impressiveness.** Never present an estimate as observed data, and never invent a number. Label anything hypothetical.
 2. **Privacy by default.** No network calls, and no storage of prompts, responses or file contents.
