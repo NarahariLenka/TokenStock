@@ -110,6 +110,7 @@ Uninstalling does **not** delete your statistics. To remove them too, delete the
 | `stock-doctor` says "no hook activity" | Hooks run from the next session after install. Confirm `node --version` works in the same shell that starts Claude Code. |
 | Balance shows no usage | Usage is recorded when a turn finishes (`Stop`). Run `import` to backfill older history. |
 | `node` not found on Windows | Install Node.js LTS from nodejs.org and restart the terminal. |
+| `claude -p "/balance"` in Git Bash says it can't open `C:/Program Files/Git/balance` | Git Bash rewrites arguments that start with `/`. Prefix the command with `MSYS_NO_PATHCONV=1`, or use PowerShell. Typing commands interactively in Claude Code is unaffected. |
 | Dashboard port busy | `tokenstock dashboard --port 4800` or `tokenstock config set dashboardPort 4800`. |
 | Dashboard says "invalid token" | The server restarted. Reload the page. |
 | Something odd | Check `~/.tokenstock/logs/errors.log` (it never contains prompts or file contents). TokenStock hooks fail open, so errors never block Claude Code. |

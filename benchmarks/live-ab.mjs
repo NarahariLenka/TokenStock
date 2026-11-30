@@ -25,6 +25,18 @@ const model = opt('--model', 'haiku');
 const repeats = Math.max(1, Math.min(10, Number(opt('--repeats', '2'))));
 const sample = path.join(ROOT, 'examples', 'sample-project');
 const tasks = JSON.parse(fs.readFileSync(path.join(ROOT, 'benchmarks', 'tasks.json'), 'utf8'));
+// --use-installed: rely on the installed plugin instead of loading this checkout with --plugin-dir
+// (avoids running two copies of the hooks when TokenStock is already installed).
+const useInstalled = args.includes('--use-installed');
+
+/** Spawn `claude` without a shell (args are passed verbatim); fall back to a quoted shell call for npm .cmd shims. */
+function runClaude(cargs, opts) {
+  const base = { ...opts, encoding: 'utf8', timeout: 600_000 };
+  const r = spawnSync('claude', cargs, base);
+  if (!(r.error && r.error.code === 'ENOENT' && process.platform === 'win32')) return r;
+  const q = (a) => `"${String(a).replace(/"/g, '\\"')}"`;
+  return spawnSync(['claude', ...cargs.map(q)].join(' '), { ...base, shell: true });
+}
 
 const results = [];
 for (const task of tasks) {
@@ -35,13 +47,19 @@ for (const task of tasks) {
       const env = { ...process.env, TOKENSTOCK_HOME: fs.mkdtempSync(path.join(os.tmpdir(), 'ts-live-home-')) };
       spawnSync(process.execPath, [path.join(ROOT, 'dist', 'cli.mjs'), mode], { env });
       const t0 = Date.now();
-      const out = spawnSync('claude', ['-p', task.prompt, '--plugin-dir', ROOT, '--model', model, '--output-format', 'json', '--permission-mode', 'acceptEdits', '--allowedTools', 'Read,Grep,Glob,Edit,Write,Bash(node *)'], { cwd: work, env, encoding: 'utf8', shell: process.platform === 'win32', timeout: 600_000 });
+      const claudeArgs = ['-p', task.prompt, ...(useInstalled ? [] : ['--plugin-dir', ROOT]), '--model', model, '--output-format', 'json', '--permission-mode', 'acceptEdits', '--allowedTools', 'Read,Grep,Glob,Edit,Write,Bash(node *)'];
+      const out = runClaude(claudeArgs, { cwd: work, env });
       let j = {};
       try { j = JSON.parse(out.stdout); } catch { /* keep empty */ }
       const test = spawnSync(process.execPath, ['test.mjs'], { cwd: work, encoding: 'utf8' });
       const u = j.usage ?? {};
-      results.push({ task: task.id, mode, repeat: r, seconds: (Date.now() - t0) / 1000, passed: test.status === 0,
-        input: u.input_tokens ?? null, output: u.output_tokens ?? null, cacheCreation: u.cache_creation_input_tokens ?? null, cacheRead: u.cache_read_input_tokens ?? null, turns: j.num_turns ?? null });
+      // Cross-check with what TokenStock itself recorded for this isolated run (observed, via hooks).
+      let ledger = null;
+      try { ledger = JSON.parse(spawnSync(process.execPath, [path.join(ROOT, 'dist', 'cli.mjs'), 'report', '--format', 'json', '--stdout'], { env, encoding: 'utf8' }).stdout); } catch { /* none */ }
+      results.push({ task: task.id, mode, repeat: r, seconds: (Date.now() - t0) / 1000, passed: test.status === 0, exitCode: out.status,
+        input: u.input_tokens ?? null, output: u.output_tokens ?? null, cacheCreation: u.cache_creation_input_tokens ?? null, cacheRead: u.cache_read_input_tokens ?? null, turns: j.num_turns ?? null,
+        costUsd: j.total_cost_usd ?? null,
+        ledgerTotal: ledger?.lifetime?.total ?? null, ledgerRequests: ledger?.lifetime?.messages ?? null, blockedReads: ledger?.savings?.blockedReads ?? null });
       console.log(JSON.stringify(results[results.length - 1]));
     }
   }
