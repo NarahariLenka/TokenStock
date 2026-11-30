@@ -35,4 +35,14 @@ The gap between 17,290 and the 7,019 net comes from the retry rule. In this scri
 
 This runs the [tasks](tasks.json) against a fresh copy of [examples/sample-project](../examples/sample-project) with `claude -p` in Unstock and Stock mode. It records the **observed** usage Claude Code reports and checks correctness with the project's test (`node test.mjs`). Results go to `results/live-*.json`, which is git-ignored by default.
 
-**It has not been run for v1.0.0**, because it spends real Claude usage and needs the maintainer's approval. No live savings figures are claimed anywhere in this repository.
+### Results: 2026-11-30, Haiku, 3 tasks × 2 modes × 3 repeats ([raw](results/ab-haiku-2026-11-30.json))
+
+All 18 runs passed their task check. Totals are observed tokens (input + output + cache write + cache read) per run, with the median of 3:
+
+| Task | Unstock median | Stock median | Δ total | Unstock output (median) | Stock output (median) | Reads blocked |
+|---|---:|---:|---:|---:|---:|---:|
+| fix-bug | 86,478 | 87,006 | +0.6% | 949 | 665 | 0 |
+| add-feature | 84,990 | 85,754 | +0.9% | 634 | 654 | 0 |
+| explain | 56,116 | 56,459 | +0.6% | 263 | 211 | 0 |
+
+**Interpretation:** on small, single-file tasks Stock mode does **not** save tokens. Its injected guidance (~200 tokens, re-sent with each request mostly as cheap cache reads) slightly outweighs a small reduction in output, and there were no duplicate reads to block. Any benefit should appear in long sessions that re-read files and produce verbose output, and that has not been measured yet. Three repeats is a small sample.

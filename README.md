@@ -134,7 +134,7 @@ All results below were produced by commands in this repository; none are hand-en
 | Ingesting a 5,000-message (11.2 MB) transcript | 231 ms first pass; 81 ms incremental re-run |
 | Scripted 29-read workflow, Unstock → Stock | 29 → 18 reads executed; 11 blocked; ~17.3k tokens kept out (est.), −9.5k retried, −0.8k overhead = **~7.0k net (est.)** |
 
-**What the benchmarks do not show:** real end-to-end token savings in your own Claude Code work. That depends on how often your sessions re-read files and how the model responds to guidance. Measuring it requires paid model calls, so it has **not** been run. A ready-made opt-in A/B script is in [benchmarks/README.md](benchmarks/README.md). TokenStock does not promise any savings percentage.
+**Live A/B (real Claude Code, Haiku, 18 runs):** all runs passed. On small tasks Stock mode used **0.6–0.9% more** tokens than Unstock, because guidance overhead exceeded the savings and no duplicate reads occurred. Bug-fix output was shorter (median 949 → 665 tokens). Gains, if any, are expected only in long, re-read-heavy sessions; see [benchmarks/README.md](benchmarks/README.md). TokenStock does not promise any savings percentage.
 
 ## Privacy
 
