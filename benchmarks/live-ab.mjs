@@ -51,7 +51,14 @@ for (const task of tasks) {
       const out = runClaude(claudeArgs, { cwd: work, env });
       let j = {};
       try { j = JSON.parse(out.stdout); } catch { /* keep empty */ }
-      const test = spawnSync(process.execPath, ['test.mjs'], { cwd: work, encoding: 'utf8' });
+      // Per-task correctness check (each task is judged on its own goal).
+      const checkScript = {
+        tests: ['test.mjs'],
+        median: ['--input-type=module', '-e', "import { median } from './src/stats.js'; if (median([3,1,2]) !== 2 || median([4,1,3,2]) !== 2.5) process.exit(1);"],
+      }[task.check];
+      const test = checkScript
+        ? spawnSync(process.execPath, checkScript, { cwd: work, encoding: 'utf8' })
+        : { status: out.status === 0 && typeof j.result === 'string' && j.result.trim().length > 20 ? 0 : 1 };
       const u = j.usage ?? {};
       // Cross-check with what TokenStock itself recorded for this isolated run (observed, via hooks).
       let ledger = null;
